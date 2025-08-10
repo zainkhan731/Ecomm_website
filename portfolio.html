@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zain Ul Abadin | Portfolio</title>
+<link rel="stylesheet" href="./port.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>Zain Ul Abadin</h1>
+    <p>Front-End Web Developer | JavaScript | React | Node.js | Tailwind | Bootstrap</p>
+  </header>
+
+  <nav>
+    <a href="#about" class="active">About</a>
+    <a href="#skills">Skills</a>
+    <a href="https://vercel.com/zainkhan731s-projects">Projects</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <img src="./images/2023_07_17_13_10_IMG_4129.JPG" alt="Zain Ul Abadin" />
+    <div>
+      <h2>About Me</h2>
+      <p>
+        Hi! I'm Zain Ul Abadin, a passionate front-end developer with skills in HTML, CSS, JavaScript,
+        React, Node.js, Tailwind CSS, and Bootstrap. I love crafting clean, responsive, and
+        user-friendly websites and web apps.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>JavaScript (ES6+)</li>
+      <li>React</li>
+      <li>Node.js</li>
+      <li>Tailwind CSS</li>
+      <li>Bootstrap</li>
+      <li>Git & GitHub</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-list">
+      <div class="project-card">
+        <h3>E-Commerce Website</h3>
+        <p>A responsive e-commerce store built with React and Node.js backend.</p>
+        <a href="https://your-ecommerce-link.com" target="_blank" rel="noopener">View Project</a>
+      </div>
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>My personal portfolio showcasing projects and skills with modern UI/UX.</p>
+        <a href="https://your-portfolio-link.com" target="_blank" rel="noopener">View Project</a>
+      </div>
+      <div class="project-card">
+        <h3>Task Manager App</h3>
+        <p>A simple task manager built with vanilla JavaScript and localStorage support.</p>
+        <a href="https://your-taskmanager-link.com" target="_blank" rel="noopener">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>Testimonials</h2>
+    <div class="testimonial-list">
+      <div class="testimonial">
+        "Zain is a highly skilled developer with great attention to detail and a positive attitude."
+        <div class="author">- Client A</div>
+      </div>
+      <div class="testimonial">
+        "I was impressed by Zain's professionalism and his ability to deliver quality work on time."
+        <div class="author">- Client B</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul>
+      <li>
+        <h4>BS Computer Science</h4>
+        <p>University of Hazara university mansehra pakistan, 2020 - 2024</p>
+      </li>
+      <li>
+        <h4>Web Development Bootcamp</h4>
+        <p>NexSkill Coding Academy, 2025</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="Your email" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="Your message" required></textarea>
+
+      <button type="submit">Send Message</button>
+      <p id="formStatus" style="color: lightgreen; margin-top: 10px;"></p>
+    </form>
+  </section>
+
+</div>
+
+<footer>
+  © 2025 Zain Ul Abadin | 
+  <a href="https://github.com/zainkhan731?tab=projects" target="_blank" rel="noopener">GitHub</a> | 
+  <a href="https://www.linkedin.com/in/zain-ul-abadin-081b23314/" target="_blank" rel="noopener">LinkedIn</a> | 
+  <a href="https://vercel.com/zainkhan731s-projects" target="_blank" rel="noopener">Vercel</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function() {
+    emailjs.init('zainwazir32731@gmail.com');
+  })();
+
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    formStatus.textContent = "Sending...";
+
+    emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+      .then(() => {
+        formStatus.textContent = "Message sent successfully!";
+        contactForm.reset();
+      }, (error) => {
+        formStatus.style.color = 'tomato';
+        formStatus.textContent = "Failed to send message. Please try again.";
+        console.error('EmailJS Error:', error);
+      });
+  });
+
+  // Nav active toggle
+  const navLinks = document.querySelectorAll('nav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
